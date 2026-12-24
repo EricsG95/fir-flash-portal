@@ -1,6 +1,6 @@
 # Fir & Flash Portal and Remote Photo Booth
 
-Static HTTPS frontend hosted on GitHub Pages and backed by Supabase (`txoepibuojueyjvenudx`).
+Final production static HTTPS frontends hosted on **GitHub Pages** and backed by **Supabase** (`txoepibuojueyjvenudx`). Tailscale is not used.
 
 ## Live URLs
 
@@ -11,16 +11,11 @@ Static HTTPS frontend hosted on GitHub Pages and backed by Supabase (`txoepibuoj
 ## Layout
 
 - `index.html`: landing page linking to `/booth/` and `/portal/`.
-- `booth/`: built Angular photo booth app plus `booth-cloud.json` (public Supabase URL, `sb_publishable_` key, and portal URL).
-- `portal/`: guest download and committee upload app plus `config.js` (public Supabase URL and `sb_publishable_` key).
+- `booth/`: built Angular photo booth app (from `photobooth-web` `develop`) plus `booth-cloud.json` (`sb_publishable_` key only).
+- `portal/`: guest download and committee upload app plus `config.js` (`sb_publishable_` key only).
+- `docs/architecture.md`, `docs/architecture.html`, `docs/architecture.png`: final four-layer architecture diagram and reference.
+- `AGENTS.md` and `handover.md`: operational rules, branch map, and hardware verification checklist.
 
-Never commit service-role keys, `BOOTH_SYNC_SECRET`, `BOOTH_CLEANUP_SECRET`, or `.env*` files to this repository.
+## Security rules
 
-## Recent fixes
-
-- Added inline guest photo previews so iOS users can save directly to Photos or use the download buttons.
-- Fixed iOS Safari back-forward cache (`pageshow`) resetting guest download links back to the PIN login screen.
-- Added `application/octet-stream` JPEG SOI/EOI fallback, 30-second fetch timeouts, and 5 MiB download caps.
-- Enabled HEIC/HEIF selection in the committee upload picker and validator, plus graceful Snowy Carnival fallback on slow mobile data.
-- Enforced `sb_publishable_` key checks in both `portal/app.js` and `booth/`.
-- Preserved `#kiosk` hash routing across reloads and fixed Safari <17.4 compatibility for paired iPad kiosks over Wi-Fi or 5G.
+Never commit Supabase `service_role` keys, `BOOTH_SYNC_SECRET`, `BOOTH_CLEANUP_SECRET`, `.env*` files, or `.booth-state/`. Both `portal/config.js` and `booth/booth-cloud.json` must use an `sb_publishable_` key only.
